@@ -25,7 +25,7 @@ _: let
     name = "Setup Node.js";
     uses = "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"; # v7.2.0
     "with" = {
-      node-version = "22";
+      node-version = "24";
       cache = "npm";
       cache-dependency-path = "${cache-dir}/package-lock.json";
     };
