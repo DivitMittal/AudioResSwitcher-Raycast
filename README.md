@@ -1,11 +1,11 @@
-<h1 align='center'>AudioResSwitcher</h1>
+<h1 align='center'>AudioResSwitcher-Launcher</h1>
 <div align='center'>
     <p><em>Professional audio format control for macOS through Raycast and Vicinae</em></p>
     <div align='center'>
-        <a href='https://github.com/DivitMittal/AudioResSwitcher'>
-            <img src='https://img.shields.io/github/repo-size/DivitMittal/AudioResSwitcher?&style=for-the-badge&logo=github'>
+        <a href='https://github.com/DivitMittal/AudioResSwitcher-Launcher'>
+            <img src='https://img.shields.io/github/repo-size/DivitMittal/AudioResSwitcher-Launcher?&style=for-the-badge&logo=github'>
         </a>
-        <a href='https://github.com/DivitMittal/AudioResSwitcher/blob/master/LICENSE'>
+        <a href='https://github.com/DivitMittal/AudioResSwitcher-Launcher/blob/master/LICENSE'>
             <img src='https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=HONCL--1.0&logo=unlicense'/>
         </a>
         <a href='https://raycast.com'>
@@ -21,11 +21,11 @@
 ---
 
 <div align='center'>
-    <a href="https://github.com/DivitMittal/AudioResSwitcher/actions/workflows/flake-check.yml">
-        <img src="https://img.shields.io/github/actions/workflow/status/DivitMittal/AudioResSwitcher/flake-check.yml?style=flat-square&label=flake%20check" alt="Flake Check"/>
+    <a href="https://github.com/DivitMittal/AudioResSwitcher-Launcher/actions/workflows/flake-check.yml">
+        <img src="https://img.shields.io/github/actions/workflow/status/DivitMittal/AudioResSwitcher-Launcher/flake-check.yml?style=flat-square&label=flake%20check" alt="Flake Check"/>
     </a>
-    <a href="https://github.com/DivitMittal/AudioResSwitcher/actions/workflows/flake-lock-update.yml">
-        <img src="https://img.shields.io/github/actions/workflow/status/DivitMittal/AudioResSwitcher/flake-lock-update.yml?style=flat-square&label=flake%20update" alt="Flake Lock Update"/>
+    <a href="https://github.com/DivitMittal/AudioResSwitcher-Launcher/actions/workflows/flake-lock-update.yml">
+        <img src="https://img.shields.io/github/actions/workflow/status/DivitMittal/AudioResSwitcher-Launcher/flake-lock-update.yml?style=flat-square&label=flake%20update" alt="Flake Lock Update"/>
     </a>
     <a href="https://www.raycast.com/divm/audio-res-switcher">
         <img src="https://img.shields.io/badge/Raycast-Store-blue?style=flat-square" alt="Raycast Store"/>
@@ -70,7 +70,7 @@ Add this repository as a flake input and include `vicinae-extension` in `program
 
 ```nix
 {
-  inputs.audio-res-switcher.url = "github:DivitMittal/AudioResSwitcher";
+  inputs.audio-res-switcher.url = "github:DivitMittal/AudioResSwitcher-Launcher";
 
   # In your Home Manager configuration:
   programs.vicinae.extensions = [
@@ -81,8 +81,8 @@ Add this repository as a flake input and include `vicinae-extension` in `program
 
 #### Option 2: Build Locally with `vici`
 ```bash
-git clone https://github.com/DivitMittal/AudioResSwitcher
-cd AudioResSwitcher/vicinae-extension
+git clone https://github.com/DivitMittal/AudioResSwitcher-Launcher
+cd AudioResSwitcher-Launcher/vicinae-extension
 npm install
 npm run build
 ```
@@ -99,8 +99,8 @@ This compiles the standalone CoreAudio Swift helper and installs the extension d
 #### Quick Start with Nix (Recommended)
 ```bash
 # Clone repository
-git clone https://github.com/DivitMittal/AudioResSwitcher
-cd AudioResSwitcher
+git clone https://github.com/DivitMittal/AudioResSwitcher-Launcher
+cd AudioResSwitcher-Launcher
 
 # Nix environment auto-loads with direnv
 direnv allow
@@ -114,8 +114,8 @@ npm run dev
 #### Manual Setup
 ```bash
 # Clone and navigate
-git clone https://github.com/DivitMittal/AudioResSwitcher
-cd AudioResSwitcher/raycast-extension
+git clone https://github.com/DivitMittal/AudioResSwitcher-Launcher
+cd AudioResSwitcher-Launcher/raycast-extension
 
 # Install dependencies
 npm install
@@ -162,7 +162,7 @@ npm run dev
 
 ### Project Structure
 ```
-AudioResSwitcher/
+AudioResSwitcher-Launcher/
 ├── raycast-extension/                 # Raycast extension (@raycast/api + Swift macros)
 │   ├── src/
 │   │   ├── output-formats.tsx         # Output device UI

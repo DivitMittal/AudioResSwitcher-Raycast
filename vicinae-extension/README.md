@@ -39,7 +39,7 @@ Add this repository as a flake input and include `vicinae-extension` in `program
 
 ```nix
 {
-  inputs.audio-res-switcher.url = "github:DivitMittal/AudioResSwitcher";
+  inputs.audio-res-switcher.url = "github:DivitMittal/AudioResSwitcher-Launcher";
 
   # In your Home Manager configuration:
   programs.vicinae.extensions = [

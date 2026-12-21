@@ -1,6 +1,6 @@
 ## Project Overview
 
-AudioResSwitcher provides both a **Raycast extension** (`raycast-extension/`) and a native **Vicinae extension** (`vicinae-extension/`) for macOS that enable users to inspect and switch between audio formats on input/output devices with lossless quality control.
+AudioResSwitcher-Launcher provides both a **Raycast extension** (`raycast-extension/`) and a native **Vicinae extension** (`vicinae-extension/`) for macOS that enable users to inspect and switch between audio formats on input/output devices with lossless quality control.
 
 ## Development Commands
 

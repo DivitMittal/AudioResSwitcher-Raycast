@@ -1,5 +1,5 @@
 {
-  description = "AudioResSwitcher flake";
+  description = "AudioResSwitcher-Launcher flake";
 
   outputs = inputs: let
     inherit (inputs.flake-parts.lib) mkFlake;

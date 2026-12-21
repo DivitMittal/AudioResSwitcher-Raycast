@@ -44,7 +44,7 @@
 
           meta = {
             description = "Vicinae extension for switching macOS CoreAudio formats and inspecting current bitrates";
-            homepage = "https://github.com/DivitMittal/AudioResSwitcher";
+            homepage = "https://github.com/DivitMittal/AudioResSwitcher-Launcher";
             license = lib.licenses.mit;
             platforms = lib.platforms.darwin;
           };
