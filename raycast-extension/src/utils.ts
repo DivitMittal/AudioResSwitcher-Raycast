@@ -29,7 +29,7 @@ export function isLosslessQuality(item: FormatItem): boolean {
 
 export function getQualityIcon(sampleRate?: number, bitDepth?: number): Icon {
   if (!sampleRate || !bitDepth) {
-    return Icon.QuestionMark;
+    return Icon.QuestionMarkCircle;
   }
 
   if (sampleRate >= LOSSLESS_SAMPLE_RATE && bitDepth >= LOSSLESS_BIT_DEPTH) {
