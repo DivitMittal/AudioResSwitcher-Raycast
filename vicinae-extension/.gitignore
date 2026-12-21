@@ -1,0 +1,6 @@
+node_modules/
+dist/
+assets/audio-formats-cli
+vicinae-env.d.ts
+*.log
+.DS_Store

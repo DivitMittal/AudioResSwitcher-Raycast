@@ -6,7 +6,7 @@ vi.mock("@raycast/api", () => ({
     Circle: "circle",
     Crown: "crown",
     Star: "star",
-    QuestionMark: "question-mark",
+    QuestionMarkCircle: "question-mark-circle",
   },
 }));
 
@@ -145,15 +145,15 @@ describe("errorMessage", () => {
 
 describe("getQualityIcon", () => {
   it("returns the question-mark icon when sample rate is missing", () => {
-    expect(getQualityIcon(undefined, 24)).toBe("question-mark");
+    expect(getQualityIcon(undefined, 24)).toBe("question-mark-circle");
   });
 
   it("returns the question-mark icon when bit depth is missing", () => {
-    expect(getQualityIcon(96000, undefined)).toBe("question-mark");
+    expect(getQualityIcon(96000, undefined)).toBe("question-mark-circle");
   });
 
   it("returns the question-mark icon when both inputs are missing", () => {
-    expect(getQualityIcon()).toBe("question-mark");
+    expect(getQualityIcon()).toBe("question-mark-circle");
   });
 
   it("returns the crown icon for lossless rates (>=192k/24)", () => {

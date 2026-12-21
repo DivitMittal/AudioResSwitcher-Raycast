@@ -1,15 +1,18 @@
-<h1 align='center'>AudioResSwitcher-Raycast</h1>
+<h1 align='center'>AudioResSwitcher</h1>
 <div align='center'>
-    <p><em>Professional audio format control for macOS through Raycast</em></p>
+    <p><em>Professional audio format control for macOS through Raycast and Vicinae</em></p>
     <div align='center'>
-        <a href='https://github.com/DivitMittal/AudioResSwitcher-Raycast'>
-            <img src='https://img.shields.io/github/repo-size/DivitMittal/AudioResSwitcher-Raycast?&style=for-the-badge&logo=github'>
+        <a href='https://github.com/DivitMittal/AudioResSwitcher'>
+            <img src='https://img.shields.io/github/repo-size/DivitMittal/AudioResSwitcher?&style=for-the-badge&logo=github'>
         </a>
-        <a href='https://github.com/DivitMittal/AudioResSwitcher-Raycast/blob/master/LICENSE'>
+        <a href='https://github.com/DivitMittal/AudioResSwitcher/blob/master/LICENSE'>
             <img src='https://img.shields.io/static/v1.svg?style=for-the-badge&label=License&message=HONCL--1.0&logo=unlicense'/>
         </a>
         <a href='https://raycast.com'>
             <img src='https://img.shields.io/badge/Raycast-Extension-orange?style=for-the-badge&logo=raycast'/>
+        </a>
+        <a href='https://vicinae.com'>
+            <img src='https://img.shields.io/badge/Vicinae-Extension-blue?style=for-the-badge'/>
         </a>
     </div>
     <br>
@@ -18,11 +21,11 @@
 ---
 
 <div align='center'>
-    <a href="https://github.com/DivitMittal/AudioResSwitcher-Raycast/actions/workflows/flake-check.yml">
-        <img src="https://img.shields.io/github/actions/workflow/status/DivitMittal/AudioResSwitcher-Raycast/flake-check.yml?style=flat-square&label=flake%20check" alt="Flake Check"/>
+    <a href="https://github.com/DivitMittal/AudioResSwitcher/actions/workflows/flake-check.yml">
+        <img src="https://img.shields.io/github/actions/workflow/status/DivitMittal/AudioResSwitcher/flake-check.yml?style=flat-square&label=flake%20check" alt="Flake Check"/>
     </a>
-    <a href="https://github.com/DivitMittal/AudioResSwitcher-Raycast/actions/workflows/flake-lock-update.yml">
-        <img src="https://img.shields.io/github/actions/workflow/status/DivitMittal/AudioResSwitcher-Raycast/flake-lock-update.yml?style=flat-square&label=flake%20update" alt="Flake Lock Update"/>
+    <a href="https://github.com/DivitMittal/AudioResSwitcher/actions/workflows/flake-lock-update.yml">
+        <img src="https://img.shields.io/github/actions/workflow/status/DivitMittal/AudioResSwitcher/flake-lock-update.yml?style=flat-square&label=flake%20update" alt="Flake Lock Update"/>
     </a>
     <a href="https://www.raycast.com/divm/audio-res-switcher">
         <img src="https://img.shields.io/badge/Raycast-Store-blue?style=flat-square" alt="Raycast Store"/>
@@ -32,7 +35,7 @@
 
 ---
 
-A Raycast extension for macOS that enables precision audio format control with real-time monitoring. Switch sample rates, bit depths, and formats for input/output devices through native CoreAudio integration, with menubar bitrate monitoring for audiophiles and audio professionals.
+A **Raycast** and **Vicinae** extension for macOS that enables precision audio format control with real-time monitoring. Switch sample rates, bit depths, and formats for input/output devices through native CoreAudio integration, with menubar bitrate monitoring (Raycast) and an Audio Bitrate Status view (Vicinae) for audiophiles and audio professionals.
 
 ## ✨ Features
 
@@ -60,6 +63,31 @@ A Raycast extension for macOS that enables precision audio format control with r
 2. Search for "Audio Resolution Switcher"
 3. Install and configure commands
 
+### Using Vicinae
+
+#### Option 1: Nix / Home Manager (Recommended)
+Add this repository as a flake input and include `vicinae-extension` in `programs.vicinae.extensions`:
+
+```nix
+{
+  inputs.audio-res-switcher.url = "github:DivitMittal/AudioResSwitcher";
+
+  # In your Home Manager configuration:
+  programs.vicinae.extensions = [
+    inputs.audio-res-switcher.packages.${pkgs.stdenv.hostPlatform.system}.vicinae-extension
+  ];
+}
+```
+
+#### Option 2: Build Locally with `vici`
+```bash
+git clone https://github.com/DivitMittal/AudioResSwitcher
+cd AudioResSwitcher/vicinae-extension
+npm install
+npm run build
+```
+This compiles the standalone CoreAudio Swift helper and installs the extension directly into `~/.local/share/vicinae/extensions/audio-res-switcher`. Use `npm run dev` for live development in Vicinae.
+
 ### Development Setup
 
 #### Prerequisites
@@ -71,8 +99,8 @@ A Raycast extension for macOS that enables precision audio format control with r
 #### Quick Start with Nix (Recommended)
 ```bash
 # Clone repository
-git clone https://github.com/DivitMittal/AudioResSwitcher-Raycast
-cd AudioResSwitcher-Raycast
+git clone https://github.com/DivitMittal/AudioResSwitcher
+cd AudioResSwitcher
 
 # Nix environment auto-loads with direnv
 direnv allow
@@ -86,8 +114,8 @@ npm run dev
 #### Manual Setup
 ```bash
 # Clone and navigate
-git clone https://github.com/DivitMittal/AudioResSwitcher-Raycast
-cd AudioResSwitcher-Raycast/raycast-extension
+git clone https://github.com/DivitMittal/AudioResSwitcher
+cd AudioResSwitcher/raycast-extension
 
 # Install dependencies
 npm install
@@ -100,11 +128,12 @@ npm run dev
 
 ### Commands
 
-| Command | Description | Mode |
-|---------|-------------|------|
-| **Input Device Formats** | Control microphone/input audio quality | View |
-| **Output Device Formats** | Control speaker/headphone audio quality | View |
-| **Audio Bitrate Monitor** | Real-time menubar monitoring | MenuBar |
+| Command | Description | Mode | Platform |
+|---------|-------------|------|----------|
+| **Input Device Formats** | Control microphone/input audio quality | View | Raycast & Vicinae |
+| **Output Device Formats** | Control speaker/headphone audio quality | View | Raycast & Vicinae |
+| **Audio Bitrate Monitor** | Real-time menubar monitoring | MenuBar | Raycast |
+| **Audio Bitrate Status** | Inspect current input & output formats with quick actions | View | Vicinae |
 
 ### Format Selection
 1. **Open Command**: Search "Input" or "Output Device Formats" in Raycast
@@ -133,19 +162,32 @@ npm run dev
 
 ### Project Structure
 ```
-AudioResSwitcher-Raycast/
-├── raycast-extension/           # Main extension
+AudioResSwitcher/
+├── raycast-extension/                 # Raycast extension (@raycast/api + Swift macros)
 │   ├── src/
-│   │   ├── output-formats.tsx   # Output device UI
-│   │   ├── input-formats.tsx    # Input device UI
+│   │   ├── output-formats.tsx         # Output device UI
+│   │   ├── input-formats.tsx          # Input device UI
 │   │   ├── audio-bitrate-menubar.tsx  # Menubar component
-│   │   └── types.ts             # TypeScript definitions
+│   │   └── types.ts                   # TypeScript definitions
 │   ├── swift/
-│   │   ├── Package.swift        # Swift Package Manager
+│   │   ├── Package.swift              # Swift Package Manager
 │   │   └── Sources/
-│   │       └── AudioFormats.swift    # CoreAudio integration
+│   │       └── AudioFormats.swift     # CoreAudio integration
 │   └── package.json
-├── flake.nix                    # Nix development environment
-├── flake.lock                   # Lock file for reproducible builds
-└── README.md                    # This file
+├── vicinae-extension/                 # Native Vicinae extension (@vicinae/api + Swift CLI)
+│   ├── src/
+│   │   ├── output-formats.tsx         # Output device UI
+│   │   ├── input-formats.tsx          # Input device UI
+│   │   ├── audio-status.tsx           # Audio Bitrate Status view
+│   │   ├── FormatList.tsx             # Shared format list component
+│   │   ├── audio-cli.ts               # CoreAudio CLI bridge
+│   │   └── utils.ts                   # Formatting & quality helpers
+│   ├── swift/
+│   │   └── AudioFormatsCLI.swift      # Zero-dep standalone CoreAudio CLI
+│   └── package.json
+├── flake/
+│   └── packages.nix                   # Nix package for vicinae-extension
+├── flake.nix                          # Nix development environment & packages
+├── flake.lock                         # Lock file for reproducible builds
+└── README.md                          # This file
 ```

@@ -1,7 +1,11 @@
-import { MenuBarExtra, Icon, open } from "@raycast/api";
+import { MenuBarExtra, Icon, LaunchType, launchCommand } from "@raycast/api";
 import { useCachedPromise } from "@raycast/utils";
 import { getAudioBitrate } from "swift:../swift";
 import { formatBitrate, formatFullFormat, getQualityIcon } from "./utils";
+
+async function openFormatCommand(name: "output-formats" | "input-formats"): Promise<void> {
+  await launchCommand({ name, type: LaunchType.UserInitiated });
+}
 
 export default function Command() {
   const { data, isLoading, revalidate } = useCachedPromise(getAudioBitrate, [], {
@@ -21,7 +25,7 @@ export default function Command() {
           <MenuBarExtra.Item
             title={data.outputDevice}
             icon={Icon.Speaker}
-            onAction={() => open("raycast://extensions/divm/audio-res-switcher/output-formats")}
+            onAction={() => openFormatCommand("output-formats")}
           />
         )}
         {data.outputSampleRate && data.outputBitDepth && (
@@ -39,7 +43,7 @@ export default function Command() {
           <MenuBarExtra.Item
             title={data.inputDevice}
             icon={Icon.Microphone}
-            onAction={() => open("raycast://extensions/divm/audio-res-switcher/input-formats")}
+            onAction={() => openFormatCommand("input-formats")}
           />
         )}
         {data.inputSampleRate && data.inputBitDepth && (
@@ -62,12 +66,12 @@ export default function Command() {
         <MenuBarExtra.Item
           title="Configure Output"
           icon={Icon.Speaker}
-          onAction={() => open("raycast://extensions/divm/audio-res-switcher/output-formats")}
+          onAction={() => openFormatCommand("output-formats")}
         />
         <MenuBarExtra.Item
           title="Configure Input"
           icon={Icon.Microphone}
-          onAction={() => open("raycast://extensions/divm/audio-res-switcher/input-formats")}
+          onAction={() => openFormatCommand("input-formats")}
         />
       </MenuBarExtra.Section>
 

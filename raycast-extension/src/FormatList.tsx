@@ -116,7 +116,7 @@ export function FormatList({ deviceType, loadFormats, setFormat }: FormatListPro
           actions={
             <ActionPanel>
               {!item.isCurrent && (
-                <Action title="Set This Format" icon={Icon.Gear} onAction={() => setDeviceFormat(item)} />
+                <Action title="Set This Format" icon={Icon.Cog} onAction={() => setDeviceFormat(item)} />
               )}
               {hasHighestQualityFormat && (
                 <Action

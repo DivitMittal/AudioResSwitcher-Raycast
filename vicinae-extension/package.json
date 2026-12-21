@@ -1,0 +1,102 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/main/extra/schemas/extension.json",
+  "name": "audio-res-switcher",
+  "title": "Audio Resolution Switcher",
+  "description": "Control audio quality with precision. Switch sample rates, bit depth, and formats for macOS input/output devices and inspect current audio bitrates via native CoreAudio integration.",
+  "icon": "command-icon.png",
+  "author": "divm",
+  "license": "MIT",
+  "categories": [
+    "System",
+    "Productivity"
+  ],
+  "keywords": [
+    "audio",
+    "sound",
+    "bitrate",
+    "sample rate",
+    "bit depth",
+    "lossless",
+    "hi-res",
+    "coreaudio",
+    "input",
+    "output"
+  ],
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "output-formats",
+      "title": "Output Device Formats",
+      "description": "Show and switch supported audio formats for the current macOS output device",
+      "keywords": [
+        "audio",
+        "output",
+        "speaker",
+        "headphones",
+        "format",
+        "sample rate",
+        "bitrate",
+        "quality",
+        "hz",
+        "khz"
+      ],
+      "mode": "view"
+    },
+    {
+      "name": "input-formats",
+      "title": "Input Device Formats",
+      "description": "Show and switch supported audio formats for the current macOS input device",
+      "keywords": [
+        "audio",
+        "input",
+        "mic",
+        "microphone",
+        "format",
+        "sample rate",
+        "bitrate",
+        "quality",
+        "hz",
+        "khz"
+      ],
+      "mode": "view"
+    },
+    {
+      "name": "audio-status",
+      "title": "Audio Bitrate Status",
+      "description": "Inspect current audio format, sample rate, and bit depth for input and output devices",
+      "keywords": [
+        "audio",
+        "bitrate",
+        "status",
+        "monitor",
+        "quality",
+        "format",
+        "hz",
+        "khz",
+        "bit depth"
+      ],
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@vicinae/api": "^0.31.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.12",
+    "react": "^19.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.6"
+  },
+  "scripts": {
+    "build:swift": "swiftc -O -framework CoreAudio -framework AudioToolbox -framework Foundation swift/AudioFormatsCLI.swift -o assets/audio-formats-cli",
+    "build": "npm run build:swift && vici build",
+    "build:dist": "npm run build:swift && vici build -o dist",
+    "dev": "npm run build:swift && vici develop",
+    "lint": "vici lint",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  }
+}

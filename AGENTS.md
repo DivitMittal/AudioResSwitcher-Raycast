@@ -1,30 +1,31 @@
 ## Project Overview
 
-AudioResSwitcher-Raycast is a Raycast extension for macOS that enables users to inspect and switch between audio formats on input/output devices with lossless quality control.
+AudioResSwitcher provides both a **Raycast extension** (`raycast-extension/`) and a native **Vicinae extension** (`vicinae-extension/`) for macOS that enable users to inspect and switch between audio formats on input/output devices with lossless quality control.
 
 ## Development Commands
 
 ```bash
-# Navigate to extension directory
+# Raycast extension
 cd raycast-extension
-
-# Install dependencies
 npm install
+npm run dev       # Launch Raycast dev mode
+npm run build     # Build for production
+npm run lint      # Lint code
+npm run fix-lint  # Fix lint issues automatically
+npm test          # Run unit tests
+npm run publish   # Publish to Raycast Store
 
-# Development mode (launches Raycast dev)
-npm run dev
+# Vicinae extension
+cd vicinae-extension
+npm install
+npm run dev       # Compile Swift CLI and launch vici develop
+npm run build     # Compile Swift CLI and build into ~/.local/share/vicinae/extensions/audio-res-switcher
+npm run build:dist # Compile Swift CLI and build into ./dist
+npm run lint      # Validate manifest with vici lint
+npm test          # Run unit tests
 
-# Build for production
-npm run build
-
-# Lint code
-npm run lint
-
-# Fix lint issues automatically
-npm run fix-lint
-
-# Publish to Raycast Store
-npm run publish
+# Nix package (macOS)
+nix build .#vicinae-extension
 ```
 
 ## Development Environment
