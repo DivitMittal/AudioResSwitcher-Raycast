@@ -6,7 +6,7 @@
   _module.args = {
     common-on = rec {
       push = {
-        branches = ["main"];
+        branches = ["master" "main"];
         paths = [
           "flake.nix"
           "flake.lock"
