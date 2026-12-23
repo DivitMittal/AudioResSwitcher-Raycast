@@ -1,5 +1,10 @@
-{lib, ...}: {
-  perSystem = {pkgs, ...}: {
+_: {
+  perSystem = {pkgs, ...}: let
+    # Use pkgs.lib rather than flake-parts' top-level lib (inputs.nixpkgs.lib):
+    # nixpkgs-unstable dropped x86_64-darwin from lib.platforms.darwin, whereas
+    # perSystem's pkgs is pinned to nixpkgs-2605 on x86_64-darwin.
+    inherit (pkgs) lib;
+  in {
     packages = lib.optionalAttrs pkgs.stdenv.isDarwin (
       let
         src = lib.fileset.toSource {
