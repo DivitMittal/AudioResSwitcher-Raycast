@@ -191,3 +191,7 @@ AudioResSwitcher-Launcher/
 ├── flake.lock                         # Lock file for reproducible builds
 └── README.md                          # This file
 ```
+
+## License
+
+`raycast-extension/` and `vicinae-extension/` are MIT (see the `LICENSE` in each), as the Raycast Store requires. Everything else is [HONCL-1.0](LICENSE).
