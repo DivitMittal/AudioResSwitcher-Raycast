@@ -28,8 +28,8 @@ View and control speaker/headphone audio quality:
 - Lists all supported output formats with sample rate, bit depth, and channels
 - Highlights the currently active format with a checkmark
 - Switch to any supported format with one click
-- Crown icon 👑 for lossless quality formats (192kHz/24-bit+)
-- Star icon ⭐ for high-quality formats (96kHz/24-bit+)
+- Crown icon for lossless quality formats (192kHz/24-bit+)
+- Star icon for high-quality formats (96kHz/24-bit+)
 - Refresh device info with **Cmd+R**
 
 ### 3. **Audio Bitrate Monitor** (`audio-bitrate-menubar.tsx`)
@@ -51,9 +51,9 @@ For each audio format, you'll see:
 - **Quality Indicator**: Shows "k" rating (e.g., "44.1k", "96k", "192k")
 - **Current Status**: Checkmark indicates the currently active format
 - **Quality Icons**:
-  - 👑 Crown = Lossless/Hi-Res (192kHz/24-bit+)
-  - ⭐ Star = High Quality (96kHz/24-bit+)
-  - ⚪ Circle = Standard Quality
+  - Crown = Lossless/Hi-Res (192kHz/24-bit+)
+  - Star = High Quality (96kHz/24-bit+)
+  - Circle = Standard Quality
 
 ## Technical Architecture
 

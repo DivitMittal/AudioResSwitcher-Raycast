@@ -37,26 +37,26 @@
 
 A **Raycast** and **Vicinae** extension for macOS that enables precision audio format control with real-time monitoring. Switch sample rates, bit depths, and formats for input/output devices through native CoreAudio integration, with menubar bitrate monitoring (Raycast) and an Audio Bitrate Status view (Vicinae) for audiophiles and audio professionals.
 
-## ✨ Features
+## Features
 
-### 🎛️ Audio Format Control
+### Audio Format Control
 - **Precision Switching**: Change sample rate, bit depth, and channel configuration
 - **Device Support**: All macOS audio devices (built-in, USB, Thunderbolt, Bluetooth)
 - **Real-time Changes**: Instant format switching without device restart
-- **Visual Quality Indicators**: Crown 👑 for lossless (192kHz/24+), Star ⭐ for high-quality (96kHz/24+)
+- **Visual Quality Indicators**: Crown for lossless (192kHz/24+), Star for high-quality (96kHz/24+)
 
-### 📊 Menubar Monitoring
+### Menubar Monitoring
 - **Live Display**: Real-time audio format monitoring (`Out: 96k/24 | In: 48k/24`)
 - **Quick Access**: Dropdown with device details and format switching shortcuts
 - **Auto-refresh**: 5-second interval updates for format changes
 
-### 🔧 Professional Features
+### Professional Features
 - **CoreAudio Integration**: Native Swift implementation for reliable format detection
 - **Format Validation**: Shows only formats actually supported by hardware
 - **Lossless Detection**: Automatic identification of high-fidelity audio formats
 - **Multi-device**: Separate control for input (microphone) and output (speakers/headphones)
 
-## 📦 Installation
+## Installation
 
 ### Using Raycast Store
 1. Open Raycast
@@ -124,7 +124,7 @@ npm install
 npm run dev
 ```
 
-## 🚀 Usage
+## Usage
 
 ### Commands
 
@@ -146,7 +146,7 @@ npm run dev
 2. **View**: Compact display shows current format in menubar
 3. **Expand**: Click for device details and quick switching options
 
-## 🏗️ Architecture
+## Architecture
 
 ### Hybrid TypeScript + Swift Design
 ```
